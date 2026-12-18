@@ -151,7 +151,8 @@ def video(post, outdir):
         # progress bar inside safe area
         ImageDraw.Draw(fr_img).rectangle([L+30,H-B-10,L+30+int((W-L-R-60)*tsec/secs),H-B-4],fill=NEON)
         fr_img.save(os.path.join(fr,f"{f:05d}.jpg"),quality=90)
-    wav="/tmp/idr_trilha.wav"; music(wav,secs,post["music"])
+    import trilha  # trilha variada por post (gênero em rodízio diário); "trilha": "<gênero>" no JSON força um estilo
+    wav="/tmp/idr_trilha.wav"; print("trilha:",trilha.compor(wav,secs,post.get("music","neutro"),trilha.semente_do_post(post,outdir),post.get("trilha")))
     subprocess.run(["ffmpeg","-y","-loglevel","error","-framerate",str(fps),"-i",os.path.join(fr,"%05d.jpg"),"-i",wav,"-c:v","libx264","-pix_fmt","yuv420p","-preset","medium","-crf","20","-c:a","aac","-b:a","160k","-shortest",os.path.join(outdir,"tiktok.mp4")],check=True)
     subprocess.run(["rm","-rf",fr])
 
