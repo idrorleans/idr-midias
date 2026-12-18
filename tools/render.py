@@ -6,7 +6,7 @@ F = "/usr/share/fonts/opentype/inter/"
 def font(w, s): return ImageFont.truetype(F + {"b":"InterDisplay-Bold.otf","m":"InterDisplay-Medium.otf","x":"Inter-ExtraBold.otf"}.get(w, "InterDisplay-Bold.otf"), s)
 NAVY1=(5,16,40); NAVY2=(10,42,92); NEON=(0,194,255); WHITE=(240,246,255); ALERT=(255,196,0)
 
-def background(W,H):
+def background(W,H,dots=True):
     y = np.linspace(0,1,H)[:,None]; x=np.linspace(0,1,W)[None,:]
     t = np.clip(0.6*y+0.4*x,0,1)[...,None]
     arr = (np.array(NAVY1)*(1-t)+np.array(NAVY2)*t).astype(np.uint8)
@@ -23,7 +23,7 @@ def background(W,H):
     img = Image.fromarray(np.clip(np.asarray(img,dtype=np.int16)+np.asarray(g,dtype=np.int16)//2+np.asarray(lines,dtype=np.int16)//4,0,255).astype(np.uint8))
     # dot grid top-left
     d=ImageDraw.Draw(img)
-    for i in range(6):
+    for i in range(6 if dots else 0):
         for j in range(6): d.ellipse([W-200+i*26,40+j*26,W-196+i*26,44+j*26],fill=(40,90,160))
     return img
 
@@ -43,6 +43,83 @@ def emoji(ch, size):
     ImageDraw.Draw(im).text((10,10),ch,font=f,embedded_color=True)
     im=im.crop(im.getbbox()); r=size/max(im.size); return im.resize((int(im.width*r),int(im.height*r)),Image.LANCZOS)
 LOGO=Image.open(os.path.join(os.path.dirname(os.path.abspath(__file__)),"logo-idr.png")).convert("RGBA")
+
+# ---------- Texto com destaque (modelo visual 18/12) ----------
+# Marcação nos textos do JSON: *palavras* = cor de destaque (neon); _palavras_ = sublinhado.
+import unicodedata, urllib.request, urllib.parse
+def runs_of(text):
+    out=[]; st={"c":False,"u":False}; buf=""
+    for ch in protect(text):
+        if ch in "*_":
+            if buf: out.append((buf,dict(st))); buf=""
+            st["c" if ch=="*" else "u"]^=True
+        else: buf+=ch
+    if buf: out.append((buf,dict(st)))
+    return out
+def rich_words(text):
+    words=[[]]
+    for frag,st in runs_of(text):
+        parts=frag.split(" ")
+        for k,pt in enumerate(parts):
+            if k>0: words.append([])
+            if pt: words[-1].append((pt,st))
+    return [w for w in words if w]
+def plain(text): return text.replace("*","").replace("_","")
+def rich_block(draw, text, x, y, maxw, size, fill, weight="x", spacing=1.14, accent=None, uline=None):
+    accent=accent or NEON; uline=uline or NEON; f=font(weight,size); sp=draw.textlength(" ",font=f)
+    wl=lambda w:sum(draw.textlength(t,font=f) for t,_ in w)
+    lines=[]; cur=[]; cw=0
+    for w in rich_words(text):
+        ww=wl(w)
+        if cur and cw+sp+ww>maxw: lines.append(cur); cur=[w]; cw=ww
+        else: cw=cw+(sp if cur else 0)+ww; cur.append(w)
+    if cur: lines.append(cur)
+    lh=int(size*spacing); th=max(4,size//14)
+    for ln in lines:
+        xx=x
+        for i,w in enumerate(ln):
+            if i: xx+=sp
+            for t,st in w:
+                t=t.replace("\u00a0"," "); tw=draw.textlength(t,font=f)
+                draw.text((xx,y),t,font=f,fill=accent if st["c"] else fill)
+                if st["u"]: draw.rectangle([xx,y+int(size*1.1),xx+tw,y+int(size*1.1)+th],fill=uline)
+                xx+=tw
+        y+=lh
+    return y
+
+HERO_DIR=os.path.join(os.path.dirname(os.path.abspath(__file__)),"hero")
+FLUENT="https://raw.githubusercontent.com/microsoft/fluentui-emoji/main/assets/"
+def hero(spec, size):
+    """Imagem de destaque: emoji 3D Fluent (Microsoft, licença MIT), cache em tools/hero/.
+    spec = emoji (ex. "🧱"), nome Fluent (ex. "Money bag") ou caminho de PNG."""
+    if spec.lower().endswith(".png") and os.path.exists(spec): im=Image.open(spec).convert("RGBA")
+    else:
+        name=spec if spec.isascii() else unicodedata.name(spec.replace("\ufe0f","")[0]).capitalize()
+        fn=name.lower().replace(" ","_")+"_3d.png"; path=os.path.join(HERO_DIR,fn)
+        if not os.path.exists(path):
+            try:
+                os.makedirs(HERO_DIR,exist_ok=True)
+                urllib.request.urlretrieve(FLUENT+urllib.parse.quote(name+"/3D/"+fn),path)
+            except Exception: return emoji(spec,size) if not spec.isascii() else None
+        im=Image.open(path).convert("RGBA")
+    im=im.crop(im.getbbox()); r=size/max(im.size)
+    return im.resize((int(im.width*r),int(im.height*r)),Image.LANCZOS)
+def glow(img, cx, cy, r, color=NEON, strength=0.55):
+    q=4; g=Image.new("L",(img.width//q,img.height//q),0)
+    ImageDraw.Draw(g).ellipse([(cx-r)/q,(cy-r)/q,(cx+r)/q,(cy+r)/q],fill=255)
+    g=g.filter(ImageFilter.GaussianBlur(r/q/2.2)).resize(img.size)
+    a=(np.asarray(g,dtype=np.uint16)*int(255*strength)//255)[...,None]
+    base=np.asarray(img,dtype=np.uint16); col=np.array(color,dtype=np.uint16)
+    return Image.fromarray(((base*(255-a)+col*a)//255).astype(np.uint8))
+
+def header(img, d, W, M, tag=None, top=70):
+    lg=LOGO.resize((76,76),Image.LANCZOS); img.paste(lg,(M,top),lg)
+    d.text((M+90,top+8),"IDR",font=font("x",40),fill=WHITE)
+    d.text((M+90+d.textlength("IDR ",font=font("x",40)),top+19),"TECNOLOGIA",font=font("m",24),fill=NEON)
+    if tag:
+        f=font("m",24); t=" ".join(tag.upper()); x=W-M-d.textlength(t,font=f)
+        d.text((x,top+24),t,font=f,fill=(170,200,235))
+
 def wrap(text, fnt, maxw, draw):
     words=protect(text).split(" "); lines=[]; cur=""
     for w in words:
@@ -65,6 +142,7 @@ def brand(draw,W,H,top,bottom,left,label=None):
     if label: draw.text((left,bottom-40),label,font=font("m",28),fill=(150,180,220))
 
 def slide(post, i, n, W=1080, H=1350):
+    if post.get("modelo")=="destaque": return slide_destaque(post,i,n,W,H)
     s=post["slides"][i]; img=background(W,H); d=ImageDraw.Draw(img); M=90
     brand(d,W,H,M,H-M,M,"idr.tec.br")
     d.text((W-M-d.textlength(f"{i+1}/{n}",font=font("m",28)),H-M-40),f"{i+1}/{n}",font=font("m",28),fill=(150,180,220))
@@ -89,6 +167,46 @@ def slide(post, i, n, W=1080, H=1350):
         if ic: e=emoji(ic,130); img.paste(e,(M,340),e)
         else: d.text((M,330),f"{i:02d}",font=font("x",140),fill=NEON)
         text_block(d,s,M,520,W-2*M,70,WHITE,"b",1.2)
+    return img
+
+def slide_destaque(post, i, n, W=1080, H=1350):
+    """Variante opcional (\"modelo\": \"destaque\" no JSON): título grande com palavras em destaque, tag no topo à direita, pergunta + resposta curta e imagem 3D marcante. Usar de vez em quando; o padrão continua sendo slide()."""
+    s=post["slides"][i]; img=background(W,H,dots=False); M=90
+    tag=post.get("tag")
+    if i==0:
+        hs=post.get("hero") or post.get("cover_emoji")
+        if hs:
+            hi=hero(hs,560)
+            if hi:
+                cx,cy=W-hi.width//2+40,H-hi.height//2-40
+                img=glow(img,cx,cy,hi.width*0.62)
+                img.paste(hi,(W-hi.width+40,H-hi.height-40),hi)
+    d=ImageDraw.Draw(img); header(img,d,W,M,tag)
+    if i>0: d.text((W-M-d.textlength(f"{i+1}/{n}",font=font("m",26)),H-70),f"{i+1}/{n}",font=font("m",26),fill=(150,180,220))
+    if i==0:
+        y=rich_block(d,s,M,250,W-2*M,96,WHITE,"x",1.12)
+        q=post.get("pergunta"); a=post.get("resposta")
+        y=max(y+70,800)
+        if q: y=rich_block(d,q,M,y,560,56,WHITE,"m",1.18)
+        if a: y=rich_block(d,a,M,y+6,560,60,NEON,"x",1.15)
+        d.text((M,H-70),"Arraste para o lado  →",font=font("m",30),fill=NEON)
+    elif i==n-1:
+        y=rich_block(d,"*Regularize* seu negócio com a _IDR_",M,280,W-2*M,84,WHITE,"x",1.12)
+        y+=50; d.rounded_rectangle([M,y,W-M,y+120],radius=60,fill=NEON)
+        t="WhatsApp "+WHATS; f=font("x",50); e=emoji("📲",56); tw=d.textlength(t,font=f)+72
+        x0=(W-tw)/2; img.paste(e,(int(x0),y+30),e); d.text((x0+72,y+30),t,font=f,fill=NAVY1)
+        y+=180; d.text((M,y),"Toque no link da bio e envie:",font=font("m",40),fill=(180,205,240))
+        y+=70; f=font("b",44); bw=W-2*M; lines=wrap(CTA_MSG,f,bw-80,d); bh=len(lines)*58+60
+        d.rounded_rectangle([M,y,M+bw,y+bh],radius=34,fill=(37,211,102))
+        yy=y+30
+        for ln in lines: d.text((M+40,yy),ln.replace("\u00a0"," "),font=f,fill=NAVY1); yy+=58
+        y+=bh+60; e=emoji("🌐",44); img.paste(e,(M,y),e); d.text((M+62,y),"idr.tec.br",font=font("b",44),fill=WHITE)
+    else:
+        ic=post.get("icons",[None]*n)[i]
+        e=hero(ic,170) if ic else None
+        if e: img.paste(e,(M,250),e)
+        else: d.text((M,240),f"{i:02d}",font=font("x",140),fill=NEON)
+        rich_block(d,s,M,480,W-2*M,70,WHITE,"b",1.2)
     return img
 
 def music(path, secs, style):
@@ -130,7 +248,7 @@ def video(post, outdir):
         if sc.get("kicker"): d.text((L+30,y-110),sc["kicker"],font=font("b",56),fill=ALERT); 
         if sc.get("emoji"): e=emoji(sc["emoji"],120); lay.paste(e,(L+30,y-(260 if sc.get("kicker") else 150)),e)
         size=sc.get("size",84)
-        yb=text_block(d,sc["text"],L+30,y,W-L-R-60,size,WHITE if not sc.get("cta") else NEON,"x",1.15)
+        yb=(rich_block if post.get("modelo")=="destaque" else text_block)(d,sc["text"],L+30,y,W-L-R-60,size,WHITE if not sc.get("cta") else NEON,"x",1.15)
         if sc.get("cta"):
             yb+=40; d.text((L+30,yb),"Toque no link da bio e mande:",font=font("m",48),fill=WHITE)
             text_block(d,CTA_MSG,L+30,yb+80,W-L-R-60,54,(37,211,102),"b",1.2)
