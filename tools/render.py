@@ -32,7 +32,8 @@ WHATS="(48) 99164-3727"
 # Regra fixa: nunca indicar contador ou outro profissional; o CTA é sempre falar com a IDR no WhatsApp.
 WA_LINK="https://wa.me/5548991643727?text=Ol%C3%A1!%20Quero%20regularizar%20o%20meu%20neg%C3%B3cio."
 CTA_TITLE="Regularize seu negócio com a IDR"
-CTA_MSG="“Olá! Quero regularizar o meu negócio.”"
+CTA_MSG="Olá! Quero regularizar o meu negócio."  # vai pronta no WhatsApp pelo WA_LINK; nunca desenhar na arte
+CTA_HINT="Toque no link da bio e fale com a gente"
 NOBREAK=[r"\(\d\d\) \d{4,5}-\d{4}", r"R\$ [\d.,]+( mil(hões|hão)?)?", r"\d+º de \w+", r"\d+ dias", r"\d+ (s|segundos|minutos?)\b"]
 def protect(t):
     for p in NOBREAK: t=re.sub(p, lambda m:m.group(0).replace(" ","\u00a0"), t)
@@ -78,12 +79,9 @@ def slide(post, i, n, W=1080, H=1350):
         y+=50; d.rounded_rectangle([M,y,W-M,y+120],radius=60,fill=NEON)
         t="WhatsApp "+WHATS; f=font("x",50); e=emoji("📲",56); tw=d.textlength(t,font=f)+72
         x0=(W-tw)/2; img.paste(e,(int(x0),y+30),e); d.text((x0+72,y+30),t,font=f,fill=NAVY1)
-        y+=180; d.text((M,y),"Toque no link da bio e envie:",font=font("m",40),fill=(180,205,240))
-        y+=70; f=font("b",44); bw=W-2*M; lines=wrap(CTA_MSG,f,bw-80,d); bh=len(lines)*58+60
-        d.rounded_rectangle([M,y,M+bw,y+bh],radius=34,fill=(37,211,102))
-        yy=y+30
-        for ln in lines: d.text((M+40,yy),ln.replace("\u00a0"," "),font=f,fill=NAVY1); yy+=58
-        y+=bh+60; e=emoji("🌐",44); img.paste(e,(M,y),e); d.text((M+62,y),"idr.tec.br",font=font("b",44),fill=WHITE)
+        # 20/12: a mensagem "Olá! Quero regularizar..." NÃO aparece na arte; ela já vem pronta no WhatsApp pelo link da bio (WA_LINK).
+        y+=180; d.text((M,y),CTA_HINT,font=font("m",40),fill=(180,205,240))
+        y+=130; e=emoji("🌐",44); img.paste(e,(M,y),e); d.text((M+62,y),"idr.tec.br",font=font("b",44),fill=WHITE)
     else:
         ic=post.get("icons",[None]*n)[i]
         if ic: e=emoji(ic,130); img.paste(e,(M,340),e)
@@ -132,8 +130,8 @@ def video(post, outdir):
         size=sc.get("size",84)
         yb=text_block(d,sc["text"],L+30,y,W-L-R-60,size,WHITE if not sc.get("cta") else NEON,"x",1.15)
         if sc.get("cta"):
-            yb+=40; d.text((L+30,yb),"Toque no link da bio e mande:",font=font("m",48),fill=WHITE)
-            text_block(d,CTA_MSG,L+30,yb+80,W-L-R-60,54,(37,211,102),"b",1.2)
+            yb+=40
+            for k,ln in enumerate(("Toque no link da bio","e fale com a gente")): d.text((L+30,yb+k*62),ln,font=font("m",48),fill=WHITE)
         layers.append(lay)
     base=bg.copy(); d=ImageDraw.Draw(base); brand(d,W,H,T+30,H-B,L+30)
     d.text((L+30,H-B-70),"idr.tec.br",font=font("m",36),fill=(150,180,220))
