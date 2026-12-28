@@ -138,9 +138,11 @@ def video(post, outdir):
     N=int(secs*fps)
     for f in range(N):
         tsec=f/fps; k=min(int(tsec//per),len(scenes)-1); lt=tsec-k*per
-        a=min(1,lt/0.35); 
+        # cena 1 já nasce visível: o primeiro quadro é a capa do Reel/TikTok e o gancho não pode chegar atrasado
+        ent=1 if k==0 else min(1,lt/0.35)
+        a=ent
         if k<len(scenes)-1: a=min(a,max(0,(per-lt)/0.25))
-        dy=int((1-min(1,lt/0.35))**2*80)
+        dy=int((1-ent)**2*80)
         fr_img=base.copy()
         lay=layers[k]
         if a<1: 
