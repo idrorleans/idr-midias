@@ -8,25 +8,25 @@
   {
    "kicker": "REFORMA SEM ENROLAÇÃO",
    "emoji": "🚗",
-   "text": "Motorista de app, R$ 10 mil por mês: paga imposto novo?",
+   "text": "Motorista de app, *R$ 10 mil por mês*: paga imposto novo?",
    "size": 88
   },
   {
    "emoji": "🙅",
-   "text": "Em regra, não. Só 25% do que ele recebe conta para o limite"
+   "text": "*Em regra, não.* Só 25% do que ele recebe conta para o limite"
   },
   {
    "emoji": "🧮",
-   "text": "R$ 10 mil no mês contam como R$ 2.500. No ano, R$ 30 mil"
+   "text": "R$ 10 mil no mês contam como R$ 2.500. No ano, *R$ 30 mil*"
   },
   {
    "emoji": "📊",
-   "text": "Menos de R$ 55 mil no ano e sem MEI: fora da CBS e do IBS"
+   "text": "Menos de R$ 55 mil no ano e sem MEI: *fora da CBS e do IBS*"
   },
   {
    "kicker": "EMISSOR FISCAL IDR",
    "emoji": "⚡",
-   "text": "Cresceu e precisa de nota? Emita em poucos cliques",
+   "text": "Cresceu e precisa de nota? Emita em *poucos cliques*",
    "size": 88
   },
   {
@@ -38,5 +38,24 @@
  ],
  "legenda": "Motorista de aplicativo vai pagar CBS e IBS, os impostos novos da reforma tributária? Em regra, não. Para motorista e entregador que trabalham por conta própria e não são MEI, só 25% do valor recebido conta para o limite, que em 2027 é de menos de R$ 55 mil no ano. Quem recebe R$ 10 mil por mês tem R$ 30 mil contados no ano e fica dentro. Atenção: isso vale para a CBS e o IBS. O Imposto de Renda tem regra própria.\n\nReforma sem Enrolação: toda quarta, aqui.\n\nConhece alguém que dirige ou entrega por aplicativo? Manda este vídeo para essa pessoa!\n\n📲 Quer regularizar o seu negócio? Fale com a IDR: toque no link da bio ou chame no WhatsApp (48) 99164-3727 e mande \"Olá! Quero regularizar o meu negócio.\"",
  "hashtags": "#motoristadeaplicativo #entregador #reformatributaria #nanoempreendedor #idrtecnologia",
- "titulo": "Motorista de app, R$ 10 mil por mês: paga imposto novo?"
+ "titulo": "Motorista de app, R$ 10 mil por mês: paga imposto novo?",
+ "modelo": "cinema",
+ "fotos": [],
+ "fotos_video": [
+  {
+   "id": 12276484,
+   "pos": "8% 50%"
+  },
+  {
+   "id": 4391222,
+   "pos": "32% 50%"
+  },
+  9182457,
+  {
+   "id": 5478084,
+   "pos": "12% 50%"
+  },
+  27134081,
+  23319099
+ ]
 }

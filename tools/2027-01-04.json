@@ -1,1 +1,76 @@
-{"tag": "FISCALIZAÇÃO", "music": "tensao", "cover_emoji": "🗂️", "icons": [null, "📄", "💾", "🔍", "💥", "⚡", null], "slides": ["Perdeu os arquivos das suas notas fiscais? O fisco pode pedir.", "Aquele papel que sai na impressora é só um resumo da nota. O documento que vale é um arquivo digital, o XML.", "Quem emite nota eletrônica precisa guardar esses arquivos por anos, mesmo depois de a venda ser entregue e paga.", "Em uma fiscalização, o fisco pode pedir notas antigas. Dizer “não achei” não resolve e pode acabar em multa.", "Computador que queimou, celular trocado, e-mail apagado: é assim que anos de notas somem de uma hora para outra.", "Com o Emissor Fiscal da IDR, você emite NF-e, NFC-e e NFS-e em poucos cliques e tem a IDR por perto para pôr as notas em ordem.", "CTA"], "tiktok": [{"kicker": "FISCALIZAÇÃO", "emoji": "🗂️", "text": "Perdeu os arquivos das suas notas fiscais?", "size": 92}, {"emoji": "📄", "text": "O papel impresso é só um resumo da nota"}, {"emoji": "💾", "text": "O que vale é o arquivo digital, o XML"}, {"emoji": "🔍", "text": "O fisco pode pedir notas antigas. Sumiu? Pode dar multa"}, {"kicker": "EMISSOR FISCAL IDR", "emoji": "⚡", "text": "Notas em poucos cliques e tudo em ordem", "size": 88}, {"cta": true, "emoji": "📲", "text": "", "size": 72}], "legenda": "Você sabe onde estão os arquivos das notas que emitiu no ano passado? Muita gente guarda só o papel, mas ele é apenas um resumo. O que vale de verdade é o arquivo digital, o XML, e quem emite precisa guardar por anos. Se o computador queimar e não houver cópia, a dor de cabeça aparece justo na hora da fiscalização. Comece 2027 com as notas em ordem. Conta aqui: onde você guarda as suas?\n\n📲 Quer regularizar o seu negócio? Fale com a IDR: toque no link da bio ou chame no WhatsApp (48) 99164-3727 e mande \"Olá! Quero regularizar o meu negócio.\"", "hashtags": "#notafiscal #xml #fiscalizacao #pequenasempresas #idrtecnologia", "titulo": "Perdeu os arquivos das suas notas fiscais? O fisco pode pedir."}
+{
+ "tag": "FISCALIZAÇÃO",
+ "music": "tensao",
+ "cover_emoji": "🗂️",
+ "icons": [
+  null,
+  "📄",
+  "💾",
+  "🔍",
+  "💥",
+  "⚡",
+  null
+ ],
+ "slides": [
+  "Perdeu os arquivos das suas *notas fiscais?* O fisco pode pedir.",
+  "Aquele papel que sai na impressora é só um resumo da nota. O documento que vale é um arquivo digital, *o XML*.",
+  "Quem emite nota eletrônica precisa guardar esses arquivos *por anos*, mesmo depois de a venda ser entregue e paga.",
+  "Em uma fiscalização, o fisco *pode pedir notas antigas*. Dizer “não achei” não resolve e pode acabar em multa.",
+  "Computador que queimou, celular trocado, e-mail apagado: é assim que anos de notas *somem de uma hora para outra*.",
+  "Com o Emissor Fiscal da IDR, você emite NF-e, NFC-e e NFS-e em *poucos cliques* e tem a IDR por perto para pôr as notas em ordem.",
+  "CTA"
+ ],
+ "tiktok": [
+  {
+   "kicker": "FISCALIZAÇÃO",
+   "emoji": "🗂️",
+   "text": "Perdeu os arquivos das suas *notas fiscais?*",
+   "size": 92
+  },
+  {
+   "emoji": "📄",
+   "text": "O papel impresso é *só um resumo* da nota"
+  },
+  {
+   "emoji": "💾",
+   "text": "O que vale é o arquivo digital, *o XML*"
+  },
+  {
+   "emoji": "🔍",
+   "text": "O fisco *pode pedir notas antigas*. Sumiu? Pode dar multa"
+  },
+  {
+   "kicker": "EMISSOR FISCAL IDR",
+   "emoji": "⚡",
+   "text": "Notas em *poucos cliques* e tudo em ordem",
+   "size": 88
+  },
+  {
+   "cta": true,
+   "emoji": "📲",
+   "text": "",
+   "size": 72
+  }
+ ],
+ "legenda": "Você sabe onde estão os arquivos das notas que emitiu no ano passado? Muita gente guarda só o papel, mas ele é apenas um resumo. O que vale de verdade é o arquivo digital, o XML, e quem emite precisa guardar por anos. Se o computador queimar e não houver cópia, a dor de cabeça aparece justo na hora da fiscalização. Comece 2027 com as notas em ordem. Conta aqui: onde você guarda as suas?\n\n📲 Quer regularizar o seu negócio? Fale com a IDR: toque no link da bio ou chame no WhatsApp (48) 99164-3727 e mande \"Olá! Quero regularizar o meu negócio.\"",
+ "hashtags": "#notafiscal #xml #fiscalizacao #pequenasempresas #idrtecnologia",
+ "titulo": "Perdeu os arquivos das suas notas fiscais? O fisco pode pedir.",
+ "modelo": "bloco",
+ "fotos": [
+  7793186,
+  3570235,
+  17846111,
+  8872512,
+  8370960,
+  8927463,
+  6612719
+ ],
+ "fotos_video": [
+  7793186,
+  3570235,
+  17846111,
+  8872512,
+  8927463,
+  6612719
+ ]
+}

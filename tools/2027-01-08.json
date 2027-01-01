@@ -8,25 +8,25 @@
   {
    "kicker": "MITO OU VERDADE",
    "emoji": "🤔",
-   "text": "MEI que recebe no Pix pessoal está irregular?",
+   "text": "MEI que recebe no *Pix pessoal* está irregular?",
    "size": 92
   },
   {
    "emoji": "❌",
-   "text": "Mito. A lei não obriga o MEI a ter conta de empresa"
+   "text": "*Mito.* A lei não obriga o MEI a ter conta de empresa"
   },
   {
    "emoji": "🧮",
-   "text": "Mas toda venda conta no limite do MEI, mesmo na conta pessoal"
+   "text": "Mas *toda venda conta* no limite do MEI, mesmo na conta pessoal"
   },
   {
    "emoji": "🏠",
-   "text": "Pix da família não conta. Com tudo misturado, como separar?"
+   "text": "Pix da família *não conta*. Com tudo misturado, como separar?"
   },
   {
    "kicker": "EMISSOR FISCAL IDR",
    "emoji": "⚡",
-   "text": "Venda com nota: você sabe o que é do negócio",
+   "text": "*Venda com nota*: você sabe o que é do negócio",
    "size": 88
   },
   {
@@ -38,5 +38,15 @@
  ],
  "legenda": "MEI pode receber vendas no Pix da conta pessoal? Pode. A lei não obriga o MEI a ter conta de empresa. Mas a venda continua sendo do negócio e entra no limite do MEI, que em 2027 é de R$ 110 mil no ano, não importa em qual conta o dinheiro caiu. Já o Pix da família não é venda e não entra nessa conta. O problema é quando fica tudo misturado e ninguém sabe mais o que é o quê. Com o Emissor Fiscal da IDR, cada venda sai com nota e fica registrada.\n\nMito ou Verdade: toda sexta, aqui.\n\nVocê usa a mesma conta para a casa e para o negócio? Conta aqui!\n\n📲 Quer regularizar o seu negócio? Fale com a IDR: toque no link da bio ou chame no WhatsApp (48) 99164-3727 e mande \"Olá! Quero regularizar o meu negócio.\"",
  "hashtags": "#mei #pix #microempreendedor #mitoouverdade #idrtecnologia",
- "titulo": "MEI que recebe no Pix pessoal está irregular?"
+ "titulo": "MEI que recebe no Pix pessoal está irregular?",
+ "modelo": "bloco",
+ "fotos": [],
+ "fotos_video": [
+  7289734,
+  7289726,
+  5900130,
+  8939258,
+  7857553,
+  7310142
+ ]
 }

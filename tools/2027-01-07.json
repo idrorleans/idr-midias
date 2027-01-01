@@ -2,25 +2,75 @@
  "tag": "COZINHA EM ORDEM",
  "music": "neutro",
  "cover_emoji": "🍽️",
- "icons": [null, "✋", "🧾", "🤝", "💸", "📱", null],
+ "icons": [
+  null,
+  "✋",
+  "🧾",
+  "🤝",
+  "💸",
+  "📱",
+  null
+ ],
  "slides": [
-  "O cliente não quer pagar os 10% do garçom. E agora?",
-  "Ele pode recusar. A taxa de serviço é opcional, mesmo que esteja escrita no cardápio.",
-  "Na conta, mostre o consumo de um lado e a taxa do outro, com o aviso de que ela é opcional.",
-  "E quando o cliente paga? Esse dinheiro é gorjeta: vai para a equipe, não é faturamento da casa.",
-  "O aperto vem na hora de fechar: conta somada à mão, item que ninguém lembra e fila no caixa.",
-  "Com a comanda digital da IDR, cada pedido fica registrado na mesa e a conta sai certa, sem discussão.",
+  "O cliente não quer pagar os *10% do garçom*. E agora?",
+  "*Ele pode recusar.* A taxa de serviço é opcional, mesmo que esteja escrita no cardápio.",
+  "Na conta, mostre o consumo de um lado e a taxa do outro, com o aviso de que *ela é opcional*.",
+  "E quando *o cliente paga?* Esse dinheiro é gorjeta: vai para a equipe, não é faturamento da casa.",
+  "O aperto vem na hora de fechar: conta somada à mão, item que ninguém lembra e *fila no caixa*.",
+  "Com a comanda digital da IDR, cada pedido fica registrado na mesa e *a conta sai certa*, sem discussão.",
   "CTA"
  ],
  "tiktok": [
-  {"kicker": "COZINHA EM ORDEM", "emoji": "🍽️", "text": "O cliente não quer pagar os 10% do garçom. E agora?", "size": 88},
-  {"emoji": "✋", "text": "Ele pode recusar. A taxa de serviço é opcional"},
-  {"emoji": "🧾", "text": "Na conta, separe o consumo da taxa e avise que é opcional"},
-  {"emoji": "🤝", "text": "Pagou? É gorjeta: vai para a equipe, não para a casa"},
-  {"kicker": "FOOD SERVICE IDR", "emoji": "📱", "text": "Comanda digital: a conta sai certa, sem discussão", "size": 88},
-  {"cta": true, "emoji": "📲", "text": "", "size": 72}
+  {
+   "kicker": "COZINHA EM ORDEM",
+   "emoji": "🍽️",
+   "text": "O cliente não quer pagar os *10% do garçom*. E agora?",
+   "size": 88
+  },
+  {
+   "emoji": "✋",
+   "text": "*Ele pode recusar.* A taxa de serviço é opcional"
+  },
+  {
+   "emoji": "🧾",
+   "text": "Na conta, separe o consumo da taxa e avise que *é opcional*"
+  },
+  {
+   "emoji": "🤝",
+   "text": "Pagou? É gorjeta: *vai para a equipe*, não para a casa"
+  },
+  {
+   "kicker": "FOOD SERVICE IDR",
+   "emoji": "📱",
+   "text": "Comanda digital: *a conta sai certa*, sem discussão",
+   "size": 88
+  },
+  {
+   "cta": true,
+   "emoji": "📲",
+   "text": "",
+   "size": 72
+  }
  ],
  "legenda": "O cliente é obrigado a pagar os 10% do garçom? Não. A taxa de serviço em bar e restaurante é opcional, mesmo que esteja no cardápio. O certo é mostrar na conta o consumo separado da taxa e avisar que ela é opcional. Quando o cliente paga, o valor é gorjeta e vai para a equipe. Com a comanda digital da Automação Food Service IDR, cada pedido fica registrado e a conta fecha certa.\n\nCozinha em Ordem: toda quinta, aqui.\n\nNo seu restaurante, o pessoal costuma pagar os 10%? Conta aqui!\n\n📲 Quer regularizar o seu negócio? Fale com a IDR: toque no link da bio ou chame no WhatsApp (48) 99164-3727 e mande \"Olá! Quero regularizar o meu negócio.\"",
  "hashtags": "#restaurante #garcom #taxadeservico #comandadigital #idrtecnologia",
- "titulo": "O cliente não quer pagar os 10% do garçom. E agora?"
+ "titulo": "O cliente não quer pagar os 10% do garçom. E agora?",
+ "modelo": "revista",
+ "fotos": [
+  6816368,
+  3801698,
+  6925809,
+  6816369,
+  36799159,
+  37594420,
+  29018150
+ ],
+ "fotos_video": [
+  6816368,
+  3801698,
+  6925809,
+  6816369,
+  37594420,
+  29018150
+ ]
 }
