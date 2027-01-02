@@ -1,1 +1,82 @@
-{"tag": "DÚVIDA COMUM", "music": "neutro", "cover_emoji": "🏦", "icons": [null, "📊", "🔒", "💳", "⚠️", "⚡", null], "slides": ["O banco conta para a Receita quanto você recebe no Pix?", "Conta, sim. Bancos e fintechs informam à Receita o total que entrou e saiu da conta no mês, a partir de um valor mínimo.", "Mas não vai a lista dos seus Pix. A Receita recebe o valor somado, sem dizer quem pagou nem o motivo.", "E não é só o Pix: TED, depósito e cartão também entram nas informações enviadas.", "O problema aparece quando a conta mostra um valor e as notas e declarações mostram outro, bem menor.", "Com o Emissor Fiscal da IDR, você emite NF-e, NFC-e e NFS-e em poucos cliques, e cada venda fica registrada.", "CTA"], "tiktok": [{"kicker": "DÚVIDA COMUM", "emoji": "🏦", "text": "O banco conta seu Pix para a Receita?", "size": 92}, {"emoji": "📊", "text": "Sim: vai o total do mês, a partir de um valor mínimo"}, {"emoji": "🔒", "text": "Mas não vai a lista de quem pagou você"}, {"emoji": "⚠️", "text": "Entrou muito e a nota mostra pouco? Chama atenção"}, {"kicker": "EMISSOR FISCAL IDR", "emoji": "⚡", "text": "Cada venda com nota em poucos cliques", "size": 88}, {"cta": true, "emoji": "📲", "text": "", "size": 72}], "legenda": "Muita gente acha que a Receita vê cada Pix que cai na conta. Não é assim: os bancos e as fintechs informam o total movimentado no mês, sem detalhar quem pagou ou por quê. Isso não cria imposto novo. Mas, se o seu negócio recebe bem mais do que aparece nas notas, essa diferença pode virar uma dor de cabeça. O caminho é simples: vendeu, emitiu a nota. Você já sabia disso?\n\n📲 Quer regularizar o seu negócio? Fale com a IDR: toque no link da bio ou chame no WhatsApp (48) 99164-3727 e mande \"Olá! Quero regularizar o meu negócio.\"", "hashtags": "#pix #receitafederal #notafiscal #empreendedorismo #idrtecnologia", "titulo": "O banco conta para a Receita quanto você recebe no Pix?"}
+{
+ "tag": "DÚVIDA COMUM",
+ "music": "neutro",
+ "cover_emoji": "🏦",
+ "icons": [
+  null,
+  "📊",
+  "🔒",
+  "💳",
+  "⚠️",
+  "⚡",
+  null
+ ],
+ "slides": [
+  "O banco conta para a Receita quanto você recebe *no Pix?*",
+  "*Conta, sim.* Bancos e fintechs informam à Receita o total que entrou e saiu da conta no mês, a partir de um valor mínimo.",
+  "Mas *não vai a lista* dos seus Pix. A Receita recebe o valor somado, sem dizer quem pagou nem o motivo.",
+  "E *não é só o Pix*: TED, depósito e cartão também entram nas informações enviadas.",
+  "O problema aparece quando a conta mostra um valor e as notas e declarações mostram outro, *bem menor*.",
+  "Com o Emissor Fiscal da IDR, você emite NF-e, NFC-e e NFS-e em *poucos cliques*, e cada venda fica registrada.",
+  "CTA"
+ ],
+ "tiktok": [
+  {
+   "kicker": "DÚVIDA COMUM",
+   "emoji": "🏦",
+   "text": "O banco conta *seu Pix* para a Receita?",
+   "size": 92
+  },
+  {
+   "emoji": "📊",
+   "text": "Sim: vai o *total do mês*, a partir de um valor mínimo"
+  },
+  {
+   "emoji": "🔒",
+   "text": "Mas *não vai a lista* de quem pagou você"
+  },
+  {
+   "emoji": "⚠️",
+   "text": "Entrou muito e a nota mostra pouco? *Chama atenção*"
+  },
+  {
+   "kicker": "EMISSOR FISCAL IDR",
+   "emoji": "⚡",
+   "text": "Cada venda com nota em *poucos cliques*",
+   "size": 88
+  },
+  {
+   "cta": true,
+   "emoji": "📲",
+   "text": "",
+   "size": 72
+  }
+ ],
+ "legenda": "Muita gente acha que a Receita vê cada Pix que cai na conta. Não é assim: os bancos e as fintechs informam o total movimentado no mês, sem detalhar quem pagou ou por quê. Isso não cria imposto novo. Mas, se o seu negócio recebe bem mais do que aparece nas notas, essa diferença pode virar uma dor de cabeça. O caminho é simples: vendeu, emitiu a nota. Você já sabia disso?\n\n📲 Quer regularizar o seu negócio? Fale com a IDR: toque no link da bio ou chame no WhatsApp (48) 99164-3727 e mande \"Olá! Quero regularizar o meu negócio.\"",
+ "hashtags": "#pix #receitafederal #notafiscal #empreendedorismo #idrtecnologia",
+ "titulo": "O banco conta para a Receita quanto você recebe no Pix?",
+ "modelo": "revista",
+ "fotos": [
+  7699373,
+  6612717,
+  6667704,
+  5332468,
+  5900074,
+  5900092,
+  {
+   "id": 6205520,
+   "pos": "0% 40%"
+  }
+ ],
+ "fotos_video": [
+  7699373,
+  6612717,
+  6667704,
+  5900074,
+  5900092,
+  {
+   "id": 6205520,
+   "pos": "0% 40%"
+  }
+ ]
+}
